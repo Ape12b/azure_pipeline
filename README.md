@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The use case for this project is building an end to end solution by ingesting the tables from on-premise SQL Server database using Azure Data Factory and then storing the data in Azure Data Lake. Azure databricks is used for data transformation. Microsoft Power BI is integrated with Azure synapse analytics to build an interactive dashboard. Azure Active Directory (AAD) and Azure Key Vaults are used for the monitoring and data governance.
+This reference architecture explores building an end-to-end solution by ingesting the tables from on-premise SQL Server database using Azure Data Factory and then storing the data in Azure Data Lake. Azure databricks is used for data transformation. Microsoft Power BI is integrated with Azure synapse analytics to build an interactive dashboard. Azure Active Directory (AAD) and Azure Key Vaults are used for the monitoring and data governance.
 
 ![Data Pipeline](./research/images/pipeline.png)
 
@@ -25,7 +25,7 @@ Tenant ID (Directory ID): Identifies the Azure AD directory in which the applica
 
 These identifiers are crucial for authentication and authorization processes when interacting with Azure AD and other Azure services. When you configure authentication for your application, you often need to provide the App ID and Tenant ID to establish a trust relationship between your application and Azure AD. Additionally, these identifiers are commonly used when acquiring access tokens for accessing Azure resources on behalf of the application.
 
-Apart from this we also need the secret value associated with the app during it's cration.
+For service-principal authentication, keep the secret value outside notebooks and source control. The application and tenant IDs identify the principal/directory; the secret authorizes access. Prefer managed identity or scoped secrets references where supported.
 
 ## Overview of Azure Services used
 
@@ -115,4 +115,12 @@ Power BI is a suite of business analytics tools that enables organizations to vi
 ## Notes:
 
 - In setting up storage, make sure to enable **hierarchical namespace** since enabling the Hierarchical Namespace in Azure Storage enhances data organization, improves compatibility with existing tools and frameworks, and provides benefits for big data analytics workloads. It is particularly useful for organizations dealing with large-scale data storage and processing requirements.
-- Even if you're the subscription / keyvault owner - you need to assign yourself as the "Key Vault Administrator" role in order to cerate/add secrets.
+- Use the least privileged data-plane role or vault access policy appropriate to the task. Subscription ownership does not automatically grant secret data-plane permissions. Ask the administrator to provision access; do not grant yourself broad privileges.
+
+## What is actually checked in
+
+This repository includes the architecture diagrams, a Databricks OAuth configuration example ([mounting.ipynb](mounting.ipynb)) and a small MovieLens dataset with its [source attribution](data/raw/ml-latest-small/README.txt). It does not contain reproducible Azure Data Factory, Synapse, Power BI or infrastructure deployment definitions. Treat the diagram as an architectural learning artifact, not proof of a deployed end-to-end pipeline. The notebook is an incomplete configuration example: it does not mount or validate data by itself.
+
+## Next reproducible milestone
+
+Use the sample CSVs to demonstrate a network-free transformation with explicit keys, nullable-value rules and row-count checks. Then add infrastructure definitions and deployed smoke tests only if an authorized Azure account and budget are available. Document the cost and teardown steps before provisioning. Check the dataset terms before redistributing or deriving additional artifacts.
