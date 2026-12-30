@@ -119,7 +119,7 @@ Power BI is a suite of business analytics tools that enables organizations to vi
 
 ## What is actually checked in
 
-This repository includes the architecture diagrams, a Databricks OAuth configuration example ([mounting.ipynb](mounting.ipynb)) and a small MovieLens dataset with its [source attribution](data/raw/ml-latest-small/README.txt). It does not contain reproducible Azure Data Factory, Synapse, Power BI or infrastructure deployment definitions. Treat the diagram as an architectural learning artifact, not proof of a deployed end-to-end pipeline. The notebook is an incomplete configuration example: it does not mount or validate data by itself.
+This repository includes the architecture diagrams, a Databricks OAuth configuration example ([mounting.ipynb](mounting.ipynb)) and a small MovieLens dataset with its [source attribution](data/raw/ml-latest-small/README.txt). It does not contain reproducible Azure Data Factory, Synapse, Power BI or infrastructure deployment definitions. Treat the diagram as an architectural learning artifact, not proof of a deployed end-to-end pipeline. The notebook defaults to a dry run and deliberately retrieves no credentials or mounts any storage until the explicit execute_mount flag is set in an approved workspace.
 
 ## Next reproducible milestone
 
